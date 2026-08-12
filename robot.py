@@ -1,5 +1,14 @@
 from abc import ABC, abstractmethod
 
+class InsufficientBatteryError(Exception):
+    def __init__(self, robot_name, battery_required, battery_available):
+        self.robot_name = robot_name
+        self.battery_required = battery_required
+        self.battery_available = battery_available
+
+    def __str__(self):
+        return f"{self.robot_name} needs {self.battery_required}% battery for this task but only has {self.battery_available}%."
+
 class Robot(ABC):
     manufacturer = "RoboCorp Inc."
     population = 0
@@ -7,7 +16,6 @@ class Robot(ABC):
     def __init__(self, name, battery=100):
         self.name = name
         self.battery = battery
-        
         Robot.population += 1
 
     @property
@@ -16,7 +24,6 @@ class Robot(ABC):
 
     @battery.setter
     def battery(self, value):
-        """Clamps the battery value between 0 and 100."""
         if value < 0:
             self._battery = 0
         elif value > 100:
@@ -24,15 +31,17 @@ class Robot(ABC):
         else:
             self._battery = value
 
+    def use_battery(self, amount):
+        if self.battery < amount:
+            raise InsufficientBatteryError(self.name, amount, self.battery)
+        self.battery -= amount
+
     def __str__(self):
-        """Returns a human-readable string representation."""
         return f"{self.name} ({self.battery}% battery)"
 
     def __repr__(self):
-        """Returns an unambiguous, developer-facing representation."""
         return f"{self.__class__.__name__}(name='{self.name}', battery={self.battery})"
 
     @abstractmethod
     def perform_task(self):
-        """Abstract method that must be implemented by all subclasses."""
         pass
