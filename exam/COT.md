@@ -1,0 +1,1 @@
+First, I will add a student class for the names and scores, then use lambda for the add score method and for the average. Then add the .lock method. I will use try and except catching methos for the InvalidScoreError and StudentRecordLockedError. Will also add a pandas function for cleaning and building  in sequence.

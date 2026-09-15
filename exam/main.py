@@ -9,3 +9,6 @@ raw_rows = [
     {"name": "Amara", "scores": "95,90,88"},          
     {"name": "Jade", "scores": "81,77,84,90"},
 ]
+
+class Student
+    def __init__(name, scores)
